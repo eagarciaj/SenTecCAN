@@ -101,8 +101,8 @@ Puntos clave:
 3. Arranca el scheduler con `vTaskStartScheduler()`; si retorna, se llama a `panic`.
 4. La tarea:
    - Inicializa `stdio_usb` **ya con el scheduler corriendo** (el SDK atiende USB por IRQ).
-   - Conmuta el LED cada 1000 ms (`LED_HALF_PERIOD_MS`) con `vTaskDelayUntil` para un
-     periodo exacto de 2 s (0.5 Hz).
+   - Conmuta el LED cada 500 ms (`LED_HALF_PERIOD_MS`) con `vTaskDelayUntil` para un
+     periodo exacto de 1 s (1 Hz).
 5. `vApplicationStackOverflowHook` llama a `panic` indicando la tarea que desbordó su stack.
 
 ## 8. Compilar el proyecto
@@ -122,9 +122,15 @@ Puntos clave:
 # Configurar (solo la primera vez o tras cambiar CMakeLists.txt)
 cmake -S . -B build -G Ninja
 
+# Configurar el intervalo entre cambios del LED (500 ms)
+cmake -S . -B build -G Ninja -DLED_HALF_PERIOD_MS=500
+
 # Compilar
 ninja -C build
 ```
+
+`LED_HALF_PERIOD_MS` es el tiempo que el LED permanece encendido o apagado antes de
+conmutar; el valor predeterminado de `500` ms produce un ciclo completo de 1 s.
 
 El binario resultante es `build\SenTecCAN.uf2` (y `.elf` para depuración).
 

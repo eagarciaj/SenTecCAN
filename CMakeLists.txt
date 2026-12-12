@@ -24,6 +24,10 @@ if (EXISTS ${picoVscode})
 endif()
 # ====================================================================================
 set(PICO_BOARD pico CACHE STRING "Board type")
+set(LED_HALF_PERIOD_MS "500" CACHE STRING "LED toggle interval in milliseconds (half-period)")
+if (NOT LED_HALF_PERIOD_MS MATCHES "^[1-9][0-9]*$")
+    message(FATAL_ERROR "LED_HALF_PERIOD_MS must be a positive integer (milliseconds).")
+endif()
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
@@ -70,6 +74,7 @@ target_compile_definitions(SenTecCAN PRIVATE
         PICO_ENABLE_USB_RESET_VIA_VENDOR_INTERFACE=1
         PICO_ENABLE_USB_RESET_VIA_BAUD_RATE=1
         PICO_STDIO_USB_CONNECT_WAIT_TIMEOUT_MS=0
+        LED_HALF_PERIOD_MS=${LED_HALF_PERIOD_MS}
 )
 
 # Add the standard library to the build
