@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#0b1020"/>
+  <text x="54" y="66" fill="#f3f4f6" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">Rama para configurar el parpadeo del LED</text>
+  <text x="54" y="100" fill="#a5b4fc" font-family="Segoe UI, Arial, sans-serif" font-size="16">Comandos y configuracion final: intervalo predeterminado de 500 ms</text>
+
+  <rect x="44" y="132" width="1112" height="178" rx="14" fill="#151d31" stroke="#334155"/>
+  <text x="72" y="171" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">1. Crear la rama</text>
+  <rect x="72" y="190" width="1056" height="88" rx="9" fill="#090d18"/>
+  <text x="98" y="226" fill="#94a3b8" font-family="Consolas, monospace" font-size="16"># Rama creada desde main</text>
+  <text x="98" y="255" fill="#d1fae5" font-family="Consolas, monospace" font-size="17">git switch -c feature/configurable-led-blink-delay</text>
+
+  <rect x="44" y="332" width="1112" height="210" rx="14" fill="#151d31" stroke="#334155"/>
+  <text x="72" y="371" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">2. Configurar el periodo en CMakeLists.txt</text>
+  <rect x="72" y="390" width="1056" height="124" rx="9" fill="#090d18"/>
+  <text x="98" y="425" fill="#c4b5fd" font-family="Consolas, monospace" font-size="15">set(LED_HALF_PERIOD_MS "500" CACHE STRING</text>
+  <text x="98" y="451" fill="#c4b5fd" font-family="Consolas, monospace" font-size="15">    "LED toggle interval in milliseconds (half-period)")</text>
+  <text x="98" y="480" fill="#c4b5fd" font-family="Consolas, monospace" font-size="15">target_compile_definitions(SenTecCAN PRIVATE</text>
+  <text x="98" y="503" fill="#86efac" font-family="Consolas, monospace" font-size="15">    LED_HALF_PERIOD_MS=${LED_HALF_PERIOD_MS})</text>
+
+  <rect x="44" y="564" width="1112" height="152" rx="14" fill="#151d31" stroke="#334155"/>
+  <text x="72" y="603" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">3. Configurar y compilar</text>
+  <rect x="72" y="622" width="1056" height="72" rx="9" fill="#090d18"/>
+  <text x="98" y="653" fill="#d1fae5" font-family="Consolas, monospace" font-size="15">cmake -S . -B build -G Ninja -DLED_HALF_PERIOD_MS=500</text>
+  <text x="98" y="679" fill="#d1fae5" font-family="Consolas, monospace" font-size="15">cmake --build build</text>
+</svg>
